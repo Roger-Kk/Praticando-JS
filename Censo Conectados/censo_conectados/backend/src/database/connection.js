@@ -71,7 +71,8 @@ export async function iniciarBanco() {
     }
 }
 
-//contarMembros é uma função que retorna uma Promise que resolve com o número total de membros na tabela "membros" do banco de dados. Ela executa uma consulta SQL para contar os registros e lida com erros caso ocorram durante a execução da consulta.
+//contarMembros é uma função que retorna uma Promise que resolve com o número total de membros na tabela "membros" do banco de dados. 
+// Ela executa uma consulta SQL para contar os registros e lida com erros caso ocorram durante a execução da consulta.
 function contarMembros() {
     return new Promise((resolve, reject) => {
         db.get(
