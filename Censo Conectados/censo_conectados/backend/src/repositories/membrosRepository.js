@@ -31,6 +31,23 @@ export function buscarPorId(id) {
     });
 }
 
+
+export function buscarPorCpf(cpf) {
+    return new Promise((resolve, reject) => {
+        db.get(
+            'SELECT * FROM membros WHERE cpf = ?',
+            [cpf],
+            (error, resultado) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(resultado);
+                }
+            }
+        );
+    });
+}
+
 export function criar(dadosMembro) {
     return new Promise((resolve, reject) => {
         db.run(
