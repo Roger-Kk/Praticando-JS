@@ -7,7 +7,8 @@ export async function listarTodos() {
 export async function buscarPorId(id) {
     const membro = await membrosRepository.buscarPorId(id);
     if (!membro){
-        throw new Error(`Membro ID ${id} não encontrado`);
+        //throw new Error(`Membro ID ${id} não encontrado`);
+        throw criarErro(`Membro ID ${id} não encontrado`, 404);
     }
     return membro;
 }
@@ -20,11 +21,13 @@ export async function criar(dadosMembro) {
     validarDadosFamiliares(dadosMembro); // Valida os dados familiares antes de criar o membro
 
     if(!validarCPF(dadosMembro.cpf)) {
-        throw new Error(`CPF ${dadosMembro.cpf} inválido. Não é possível criar o membro.`);
+        //throw new Error(`CPF ${dadosMembro.cpf} inválido. Não é possível criar o membro.`);
+        throw criarErro(`CPF ${dadosMembro.cpf} inválido. Não é possível criar o membro.`, 400);
     } 
     
     if (await cpfExiste(dadosMembro.cpf)) {
-        throw new Error(`CPF ${dadosMembro.cpf} já existe no banco de dados. Não é possível criar o membro.`);
+        //throw new Error(`CPF ${dadosMembro.cpf} já existe no banco de dados. Não é possível criar o membro.`);
+        throw criarErro(`CPF ${dadosMembro.cpf} já existe no banco de dados. Não é possível criar um membro com CPF duplicado.`, 400);
     }
 
     return await membrosRepository.criar(dadosMembro);
@@ -34,7 +37,8 @@ export async function atualizar(id, dadosMembro) {
     
     const membro = await membrosRepository.buscarPorId(id); 
     if (!membro){
-        throw new Error (`Membro ID ${id} não encontrado. Não é possível atualizar.`);
+        //throw new Error (`Membro ID ${id} não encontrado. Não é possível atualizar.`);
+        throw criarErro(`Membro ID ${id} não encontrado. Não é possível atualizar.`, 404);
     }
 
     validarCamposObrigatorios(dadosMembro);
@@ -43,17 +47,20 @@ export async function atualizar(id, dadosMembro) {
     validarDadosFamiliares(dadosMembro);
 
     if(!validarCPF(dadosMembro.cpf)) {
-        throw new Error(`CPF ${dadosMembro.cpf} inválido. Não é possível atualizar o membro.`)
+       //throw new Error(`CPF ${dadosMembro.cpf} inválido. Não é possível atualizar o membro.`)
+       throw criarErro(`CPF ${dadosMembro.cpf} inválido. Não é possível atualizar o membro.`,400)
     }
 
     if(await cpfExiste(dadosMembro.cpf, id)){
-        throw new Error(`CPF ${dadosMembro.cpf} já existe no banco de dados. Não é possível atualizar o membro.`);
+       //throw new Error(`CPF ${dadosMembro.cpf} já existe no banco de dados. Não é possível atualizar o membro.`);
+       throw criarErro(`CPF ${dadosMembro.cpf} já existe no banco de dados. Não é possível atualizar o membro.`, 400);
     }
 
     const alteracoes = await membrosRepository.atualizar(id, dadosMembro);
 
     if(alteracoes === 0) {
-        throw new Error(`Nenhuma alteração foi realizada`); 
+        //throw new Error(`Nenhuma alteração foi realizada`); 
+        throw criarErro(`Nenhuma alteração foi realizada`, 400);
     }
     return {
     "mensagem": `Membro ${id} atualizado com sucesso.`, 
@@ -64,11 +71,21 @@ export async function atualizar(id, dadosMembro) {
 export async function excluir(id) {
     const membro = await membrosRepository.buscarPorId(id); 
     if (!membro){
-        throw new Error (`Membro ID ${id} não encontrado. Não é possível excluir.`);
+        //throw new Error (`Membro ID ${id} não encontrado. Não é possível excluir.`);
+        throw criarErro(`Membro ID ${id} não encontrado. Não é possível excluir.`, 404);
     }
     return await membrosRepository.excluir(id);
 }
 
+
+//Função que envia erros para o middleware de erro.
+// O objeto Error possui como atributos nativos: message, name, stack. 
+// Para enviar o código de status HTTP, adicionamos um atributo customizado chamado status.
+function criarErro(mensagem, codigoStatus){
+    const error = new Error(mensagem);
+    error.status = codigoStatus; 
+    return error;
+}
 
 
 //Funções de validação de CPF
