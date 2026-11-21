@@ -31,12 +31,34 @@ export async function criar(dadosMembro) {
 }
 
 export async function atualizar(id, dadosMembro) {
-
+    
     const membro = await membrosRepository.buscarPorId(id); 
     if (!membro){
         throw new Error (`Membro ID ${id} não encontrado. Não é possível atualizar.`);
     }
-    return await membrosRepository.atualizar(id, dadosMembro);
+
+    validarCamposObrigatorios(dadosMembro);
+    validarDadosPessoais(dadosMembro);
+    validarDadosNumericos(dadosMembro);
+    validarDadosFamiliares(dadosMembro);
+
+    if(!validarCPF(dadosMembro.cpf)) {
+        throw new Error(`CPF ${dadosMembro.cpf} inválido. Não é possível atualizar o membro.`)
+    }
+
+    if(await cpfExiste(dadosMembro.cpf, id)){
+        throw new Error(`CPF ${dadosMembro.cpf} já existe no banco de dados. Não é possível atualizar o membro.`);
+    }
+
+    const alteracoes = await membrosRepository.atualizar(id, dadosMembro);
+
+    if(alteracoes === 0) {
+        throw new Error(`Nenhuma alteração foi realizada`); 
+    }
+    return {
+    "mensagem": `Membro ${id} atualizado com sucesso.`, 
+    "alteracoes": `${alteracoes} efetuada(s)`
+    }
 }
 
 export async function excluir(id) {
@@ -52,10 +74,17 @@ export async function excluir(id) {
 //Funções de validação de CPF
 
 //Função que verifica se o CPF já existe no banco de dados. Retorna true se existir, false caso contrário.
-async function cpfExiste(cpf) {
+async function cpfExiste(cpf, idIgnorado = null) {
     const membro = await membrosRepository.buscarPorCpf(cpf);
 
-    return !!membro; //Conversão para booleano: retorna true se membro não for nulo ou undefined, caso contrário retorna false.
+    if(!membro) {
+        return false; // Se não encontrou nenhum membro com o CPF, retorna false
+    }
+    if(idIgnorado !== null && membro.id === idIgnorado) {
+        return false; // Se encontrou um membro com o CPF, mas é o mesmo que está sendo atualizado, retorna false
+    }
+
+    return true; 
 }
 
 

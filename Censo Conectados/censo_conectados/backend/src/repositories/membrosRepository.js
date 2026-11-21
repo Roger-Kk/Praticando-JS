@@ -41,6 +41,7 @@ export function buscarPorCpf(cpf) {
                 if (error) {
                     reject(error);
                 } else {
+                    console.log(`Resultado da busca por CPF ${cpf}:`, resultado);
                     resolve(resultado);
                 }
             }
