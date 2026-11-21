@@ -1,0 +1,57 @@
+//Instale a extensão HTTP Client e abra uma janela HTTP Request:
+//Insira a URL no campo URL e selecione o método no campo ao lado da URL;
+//Para os casos de POST,PUT,PATCH insira o body no campo Body, e preencha o cabeçalho (Custom Headers) com os valores do Name e Value; 
+
+//Verificar se a API está funcionando: 
+GET http://localhost:3000/
+
+//Teste 2 - Listar todos os membros
+GET http://localhost:3000/membros
+
+//Teste 3 - Listar 1 membros
+GET http://localhost:3000/membros/2
+
+//Teste 4 - Criar 1 membro
+POST http://localhost:3000/membros
+Custom Headers: Name: Content-Type  
+                value: application/json
+body: 
+{
+    "nome": "João Teste",
+    "cpf": "52998224725",
+    "data_nascimento": "1990-05-15",
+    "sexo": "M",
+    "estado_civil": "casado",
+    "rua": "Rua dos Testes",
+    "numero": "100",
+    "bairro": "Centro",
+    "tempo_igreja": 5,
+    "participa_celula": 1,
+    "moradores_residencia": 3,
+    "tem_filhos": 1,
+    "quantidade_filhos": 1
+}
+
+//Teste 5 - Editar membro
+PUT http://localhost:3000/membros/11
+Custom Headers: Name: Content-Type  
+                value: application/json
+body: 
+{
+    "nome": "Joao Teste Alteracao",
+    "cpf": "52998224725",
+    "data_nascimento": "1990-05-15",
+    "sexo": "M",
+    "estado_civil": "casado",
+    "rua": "Rua dos Testes",
+    "numero": "100",
+    "bairro": "Centro",
+    "tempo_igreja": 5,
+    "participa_celula": 1,
+    "moradores_residencia": 3,
+    "tem_filhos": 1,
+    "quantidade_filhos": 1
+}
+
+Teste 6 - Deletar membro
+DELETE http://localhost:3000/membros/11

@@ -192,11 +192,12 @@ function validarDadosPessoais(dadosMembro) {
     }
 
     const estadosCivisPermitidos = [
-        'Solteiro(a)',
-        'Casado(a)',
-        'Divorciado(a)',
-        'Viúvo(a)',
-        'União estável'
+        'solteiro',
+        'casado',
+        'divorciado',
+        'viuvo',
+        'separado',
+        'uniao_estavel'
     ];
 
     if (!estadosCivisPermitidos.includes(dadosMembro.estado_civil)) {
