@@ -61,3 +61,40 @@ body {
   border-radius: 10px;
   color: #777;
 }
+
+.member-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  border-bottom: 1px solid #ddd;
+}
+
+.member-info h3 {
+  margin: 0 0 8px;
+  color: #222;
+}
+
+.member-info p {
+  margin: 5px 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.member-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.member-actions button {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.member-actions button:hover {
+  background-color: #f0f0f0;
+}

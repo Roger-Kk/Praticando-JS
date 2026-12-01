@@ -1,4 +1,4 @@
-function MemberCard({ membro }) {
+function MemberCard({ membro, onVisualizar }) {
   return (
     <article className="member-card">
 
@@ -15,11 +15,13 @@ function MemberCard({ membro }) {
       </div>
 
       <div className="member-actions">
-        <button type="button">Visualizar</button>
-        <button type="button">Editar</button>
-        <button type="button">Excluir</button>
-      </div>
-
+        <button
+            type="button"
+            onClick={() => onVisualizar(membro)}
+        >
+            Visualizar
+        </button>
+        </div>
     </article>
   )
 }
