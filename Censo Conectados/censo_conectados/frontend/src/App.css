@@ -373,6 +373,72 @@ body {
   filter: brightness(0.9);
 }
 
+.form-error {
+    color: #dc2626;
+    background-color: #fee2e2;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.form-success {
+    color: #166534;
+    background-color: #dcfce2;
+    border: 1px solid #86efac;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.confirm-delete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    background-color: #fee2e2;
+    justify-content: center;
+}
+
+.confirm-delete p {
+    flex-basis: 100%;
+    margin: 0;
+    color: #991b1b;
+}
+
+.btn-delete-confirm {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-delete-confirm:hover {
+    background-color: #b91c1c;
+}
+
+.btn-delete-cancel {
+    background-color: white;
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-delete-cancel:hover {
+    background-color: var(--cor-fundo);
+}
 
 @media (max-width: 600px) {
   .container {

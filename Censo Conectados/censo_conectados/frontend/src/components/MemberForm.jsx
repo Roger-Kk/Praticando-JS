@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 
 function obterDadosIniciais(membro) {
@@ -38,17 +38,45 @@ function obterDadosIniciais(membro) {
   }
 }
 
-function MemberForm({modo, membro, onEditar, onFechar}) {
+function MemberForm({modo, membro, onEditar, onFechar, onMembroCadastrado}) {
  
     //const [temFilhos, setTemFilhos] = useState('0') -- useState para controlar o valor do select "tem_filhos"
    const [formulario, setFormulario] = useState(
         () => obterDadosIniciais(membro)
     )
 
-// useEffect para atualizar o estado do formulário quando o membro selecionado mudar
+    // useEffect para atualizar o estado do formulário quando o membro selecionado mudar
     useEffect(() => {
         setFormulario(obterDadosIniciais(membro))
     }, [membro])
+
+    //Variáveis de estado para armazenar mensagens de erro e sucesso
+    const [erro, setErro] = useState('')
+
+    const [sucesso, setSucesso] = useState('')
+
+    const erroRef = useRef(null)
+
+    const sucessoRef = useRef(null)
+
+    const [confirmarExclusao, setConfirmarExclusao] = useState(false)
+
+    //UseEffect para rolar a tela até a mensagem de erro quando ela for exibida
+    useEffect(() => {
+        if (erro && erroRef.current) {
+            erroRef.current.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            })
+        }
+
+        if (sucesso && sucessoRef.current) {
+            sucessoRef.current.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            })
+        }
+    }, [erro, sucesso])
 
     const somenteLeitura = modo === 'visualizacao'
 
@@ -79,18 +107,24 @@ function MemberForm({modo, membro, onEditar, onFechar}) {
 
     async function enviarFormulario(evento) {
         evento.preventDefault()
+        setErro('')
+        console.log('Evento submit acionado') 
 
         const dados = prepararDados()
 
         console.log('Dados enviados:', dados)
 
         try {
-            const resposta = await fetch('http://localhost:3000/membros', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(dados)
+            const editando = modo === 'edicao'
+
+            const url = editando ? `http://localhost:3000/membros/${membro.id}` : 'http://localhost:3000/membros'
+
+            const resposta = await fetch(url, {
+                method: editando ? 'PUT' : 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(dados)
             })
 
             const resultado = await resposta.json()
@@ -99,9 +133,39 @@ function MemberForm({modo, membro, onEditar, onFechar}) {
             throw new Error(resultado.mensagem || 'Erro ao cadastrar membro.')
             }
 
-            console.log('Membro cadastrado:', resultado)
+            console.log('Resultado da operação:', resultado)
+
+            await onMembroCadastrado()
+
+            setErro('')
+            setSucesso( editando  ? 'Membro atualizado com sucesso!' : 'Membro cadastrado com sucesso!' )
+
         } catch (error) {
-            console.error('Erro:', error.message)
+            setErro(error.message)
+        }
+    }
+
+    async function excluirMembro() {
+        
+        try {
+            const resposta = await fetch(
+                `http://localhost:3000/membros/${membro.id}`,
+                {
+                    method: 'DELETE'
+                }
+            )
+
+            if (!resposta.ok) {
+                const resultado = await resposta.json()
+                throw new Error(resultado.mensagem || 'Erro ao excluir membro.')
+            }
+            await onMembroCadastrado()
+
+            setErro('')
+            setSucesso('Membro excluído com sucesso!')
+
+        } catch (error) {
+            setErro(error.message)
         }
     }
 
@@ -112,6 +176,18 @@ function MemberForm({modo, membro, onEditar, onFechar}) {
       <h2>Novo cadastro</h2>
 
       <p>Preencha os dados do membro.</p>
+
+        {erro && (
+        <p ref={erroRef} className="form-error">
+            {erro}
+        </p>
+        )}
+
+        {sucesso && (
+            <p ref={sucessoRef} className="form-success">
+                {sucesso}
+            </p>
+        )}
 
       <fieldset>
         <legend>Dados pessoais</legend>
@@ -329,34 +405,59 @@ function MemberForm({modo, membro, onEditar, onFechar}) {
         */}
         
         <div className="form-actions">
-        {modo === 'visualizacao' && (
-            <>
-            <button type="button" onClick={onEditar}>
-                Editar
+
+            {modo === 'visualizacao' && (
+                <>
+                    <button type="button" onClick={onEditar}>
+                        Editar
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => setConfirmarExclusao(true)}
+                    >
+                        Excluir
+                    </button>
+                </>
+            )}
+
+            {modo === 'cadastro' && (
+                <button type="submit">
+                    Cadastrar membro
+                </button>
+            )}
+
+            {modo === 'edicao' && (
+                <button type="submit">
+                    Salvar alterações
+                </button>
+            )}
+
+            <button type="button" onClick={onFechar}>
+                Fechar
             </button>
 
-            <button type="button">
-                Excluir
-            </button>
-            </>
-        )}
-
-        {modo === 'cadastro' && (
-            <button type="submit">
-            Cadastrar membro
-            </button>
-        )}
-
-        {modo === 'edicao' && (
-            <button type="submit">
-            Salvar alterações
-            </button>
-        )}
-
-        <button type="button" onClick={onFechar}>
-            Fechar
-        </button>
         </div>
+
+        {confirmarExclusao && (
+            <div className="confirm-delete">
+                <p>
+                    Tem certeza que deseja excluir o membro {membro.nome}?
+                </p>
+
+                <button type="button" className="btn-delete-confirm" onClick={excluirMembro}>
+                    Sim, excluir
+                </button>
+
+                <button
+                    type="button"
+                    className="btn-delete-cancel"
+                    onClick={() => setConfirmarExclusao(false)}
+                >
+                    Cancelar
+                </button>
+            </div>
+        )}
 
     </form>
     )

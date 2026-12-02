@@ -5,6 +5,7 @@ import MemberForm from './components/MemberForm'
 
 function App() {
   
+  //VARIÁVEIS: 
   // useState para armazenar a lista de membros inicia com um array vazio
   const [membros, setMembros] = useState([]); 
 
@@ -14,10 +15,17 @@ function App() {
   //useState para armazenar erros se necessário, inicia com uma string vazia
   const [erro, setErro] = useState('')
 
-  // Chamada da API para buscar os membros cadastrados, useEffect é usado para executar a função apenas 
-  // uma vez após o componente ser montado
-  useEffect(() => {
+   // Controla a exibição do formulário
+  const [modoFormulario, setModoFormulario] = useState(null)
+  const [membroSelecionado, setMembroSelecionado] = useState(null)
 
+  // Cria uma cópia da lista e ordena os membros pelo nome
+  const membrosOrdenados = [...membros].sort((a, b) =>
+    a.nome.localeCompare(b.nome, 'pt-BR')
+  )
+
+  //FUNÇÕES: 
+  //Função para carregar os membros da API, trata erros e atualiza o estado de carregamento
   async function carregarMembros() {
     try {
       const resposta = await fetch('http://localhost:3000/membros')
@@ -36,18 +44,6 @@ function App() {
     }
   }
 
-  carregarMembros()
-}, []) // O array vazio [] garante que o efeito seja executado apenas uma vez, após a montagem do componente
-
-  // Controla a exibição do formulário
-  const [modoFormulario, setModoFormulario] = useState(null)
-  const [membroSelecionado, setMembroSelecionado] = useState(null)
-
-  // Cria uma cópia da lista e ordena os membros pelo nome
-  const membrosOrdenados = [...membros].sort((a, b) =>
-    a.nome.localeCompare(b.nome, 'pt-BR')
-  )
-
   function visualizarMembro(membro) {
     setMembroSelecionado(membro)
     setModoFormulario('visualizacao')
@@ -61,6 +57,13 @@ function App() {
     setModoFormulario(null)
     setMembroSelecionado(null)
   }
+
+  // Chamada da API para buscar os membros cadastrados, useEffect é usado para executar a função apenas 
+  // uma vez após o componente ser montado
+  useEffect(() => {
+    carregarMembros()
+  }, []) // O array vazio [] garante que o efeito seja executado apenas uma vez, após a montagem do componente
+
 
   return (
     <main className="container">
@@ -111,6 +114,7 @@ function App() {
             membro={membroSelecionado}
             onEditar={editarMembro}
             onFechar={fecharFormulario}
+            onMembroCadastrado={carregarMembros}
           />
         </section>
       )}
