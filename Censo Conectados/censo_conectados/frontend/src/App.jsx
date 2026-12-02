@@ -1,30 +1,50 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import MemberList from './components/MemberList'
 import MemberForm from './components/MemberForm'
 
 function App() {
-  const membrosTeste = [
-    {
-      id: 1,
-      nome: 'João da Silva',
-      bairro: 'Centro',
-      participa_celula: 1
-    },
-    {
-      id: 2,
-      nome: 'Maria Oliveira',
-      bairro: 'Batel',
-      participa_celula: 0
+  
+  // useState para armazenar a lista de membros inicia com um array vazio
+  const [membros, setMembros] = useState([]); 
+
+  // useState para criar um estado de carregamento, inicia com true
+  const [carregando, setCarregando] = useState(true)
+
+  //useState para armazenar erros se necessário, inicia com uma string vazia
+  const [erro, setErro] = useState('')
+
+  // Chamada da API para buscar os membros cadastrados, useEffect é usado para executar a função apenas 
+  // uma vez após o componente ser montado
+  useEffect(() => {
+
+  async function carregarMembros() {
+    try {
+      const resposta = await fetch('http://localhost:3000/membros')
+
+      if (!resposta.ok) {
+        throw new Error('Não foi possível carregar os membros.')
+      }
+
+      const dados = await resposta.json()
+
+      setMembros(dados)
+    } catch (error) {
+      setErro(error.message)
+    } finally {
+      setCarregando(false)
     }
-  ]
+  }
+
+  carregarMembros()
+}, []) // O array vazio [] garante que o efeito seja executado apenas uma vez, após a montagem do componente
 
   // Controla a exibição do formulário
   const [modoFormulario, setModoFormulario] = useState(null)
   const [membroSelecionado, setMembroSelecionado] = useState(null)
 
   // Cria uma cópia da lista e ordena os membros pelo nome
-  const membrosOrdenados = [...membrosTeste].sort((a, b) =>
+  const membrosOrdenados = [...membros].sort((a, b) =>
     a.nome.localeCompare(b.nome, 'pt-BR')
   )
 
@@ -45,13 +65,21 @@ function App() {
   return (
     <main className="container">
       <header className="header">
-        <h1>Censo Conectados</h1>
-        <p>Cadastro e acompanhamento de membros</p>
-      </header>
+        <img
+          src="/conectados_logo.webp"
+          alt="Conectados"
+          className="header-logo"
+        />
+
+        <div className="header-title">
+          <h1>Censo</h1>
+          <p>Cadastro e acompanhamento de membros</p>
+        </div>
+    </header>
 
       <section className="summary">
         <div className="summary-card">
-          <h2>{membrosTeste.length}</h2>
+          <h2>{membros.length}</h2>
           <p>Membros cadastrados</p>
         </div>
 
@@ -89,8 +117,15 @@ function App() {
 
       <section className="members-section">
         <h2>Membros cadastrados</h2>
-        <MemberList membros={membrosOrdenados} onVisualizar={visualizarMembro} />
-      </section>
+        {carregando && <p>Carregando membros...</p>}
+        {erro && <p>{erro}</p>}
+        {!carregando && !erro && (
+          <MemberList
+            membros={membrosOrdenados}
+            onVisualizar={visualizarMembro}
+          />
+        )}
+    </section>
     </main>
   )
 }

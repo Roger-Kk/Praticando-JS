@@ -77,10 +77,32 @@ function MemberForm({modo, membro, onEditar, onFechar}) {
         }
     }
 
-    function enviarFormulario(evento) {
-    evento.preventDefault()
-    const dados = prepararDados()
-    console.log('Dados enviados:', dados)
+    async function enviarFormulario(evento) {
+        evento.preventDefault()
+
+        const dados = prepararDados()
+
+        console.log('Dados enviados:', dados)
+
+        try {
+            const resposta = await fetch('http://localhost:3000/membros', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(dados)
+            })
+
+            const resultado = await resposta.json()
+
+            if (!resposta.ok) {
+            throw new Error(resultado.mensagem || 'Erro ao cadastrar membro.')
+            }
+
+            console.log('Membro cadastrado:', resultado)
+        } catch (error) {
+            console.error('Erro:', error.message)
+        }
     }
 
     return (
@@ -93,226 +115,249 @@ function MemberForm({modo, membro, onEditar, onFechar}) {
 
       <fieldset>
         <legend>Dados pessoais</legend>
-
-        <label htmlFor="nome">Nome completo</label>
-        <input
-        type="text"
-        id="nome"
-        name="nome"
-        value={formulario.nome}
-        onChange={atualizarCampo}
-        disabled={somenteLeitura}
-        required
-        />
-
-        <label htmlFor="cpf">CPF</label>
-        <input
-          type="text"
-          id="cpf"
-          name="cpf"
-          value={formulario.cpf}
-          disabled={somenteLeitura}
-        onChange={atualizarCampo}
-          maxLength="11"
-          required
-        />
-
-        <label htmlFor="data_nascimento">Data de nascimento</label>
-        <input
-          type="date"
-          id="data_nascimento"
-          name="data_nascimento"
-          disabled={somenteLeitura}
-          value={formulario.data_nascimento}
-          onChange={atualizarCampo}
-          required
-        />
-
-        <label htmlFor="sexo">Sexo</label>
-        <select
-          id="sexo"
-          name="sexo"
-          value={formulario.sexo}
-          disabled={somenteLeitura}
-          onChange={atualizarCampo}
-          required
-        >
-          <option value="">Selecione</option>
-          <option value="M">Masculino</option>
-          <option value="F">Feminino</option>
-        </select>
-
-        <label htmlFor="estado_civil">Estado civil</label>
-        <select
-          id="estado_civil"
-          name="estado_civil"
-          disabled={somenteLeitura}
-          value={formulario.estado_civil}
-          onChange={atualizarCampo}
-          required
-        >
-          <option value="">Selecione</option>
-          <option value="solteiro">Solteiro(a)</option>
-          <option value="casado">Casado(a)</option>
-          <option value="divorciado">Divorciado(a)</option>
-          <option value="viuvo">Viúvo(a)</option>
-          <option value="separado">Separado(a)</option>
-          <option value="uniao_estavel">União estável</option>
-        </select>
-
+        <div className="form-grid">
+            <div className="form-group form-group-wide">
+                <div className="form-group">
+                    <label htmlFor="nome">Nome completo</label>
+                    <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    value={formulario.nome}
+                    onChange={atualizarCampo}
+                    disabled={somenteLeitura}
+                    required
+                    />
+            </div>
+                </div>
+                <div className="form-group">
+                    <label htmlFor="cpf">CPF</label>
+                    <input
+                    type="text"
+                    id="cpf"
+                    name="cpf"
+                    value={formulario.cpf}
+                    disabled={somenteLeitura}
+                    onChange={atualizarCampo}
+                    maxLength="11"
+                    required
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="data_nascimento">Data de nascimento</label>
+                    <input
+                    type="date"
+                    id="data_nascimento"
+                    name="data_nascimento"
+                    disabled={somenteLeitura}
+                    value={formulario.data_nascimento}
+                    onChange={atualizarCampo}
+                    required
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="sexo">Sexo</label>
+                    <select
+                    id="sexo"
+                    name="sexo"
+                    value={formulario.sexo}
+                    disabled={somenteLeitura}
+                    onChange={atualizarCampo}
+                    required
+                    >
+                    <option value="">Selecione</option>
+                    <option value="M">Masculino</option>
+                    <option value="F">Feminino</option>
+                    </select>
+                </div>
+                <div className="form-group">
+                    <label htmlFor="estado_civil">Estado civil</label>
+                    <select
+                    id="estado_civil"
+                    name="estado_civil"
+                    disabled={somenteLeitura}
+                    value={formulario.estado_civil}
+                    onChange={atualizarCampo}
+                    required
+                    >
+                    <option value="">Selecione</option>
+                    <option value="solteiro">Solteiro(a)</option>
+                    <option value="casado">Casado(a)</option>
+                    <option value="divorciado">Divorciado(a)</option>
+                    <option value="viuvo">Viúvo(a)</option>
+                    <option value="separado">Separado(a)</option>
+                    <option value="uniao_estavel">União estável</option>
+                    </select>
+                </div>
+        </div>
         </fieldset>
+
         <fieldset>
-        <legend>Endereço</legend>
-
-        <label htmlFor="rua">Rua</label>
-        <input
-            type="text"
-            id="rua"
-            name="rua"
-            value={formulario.rua}
-            disabled={somenteLeitura}
-            onChange={atualizarCampo}
-            required
-        />
-
-        <label htmlFor="numero">Número</label>
-        <input
-            type="text"
-            id="numero"
-            name="numero"
-            disabled={somenteLeitura}
-            value={formulario.numero}
-            onChange={atualizarCampo}
-            required
-        />
-
-        <label htmlFor="bairro">Bairro</label>
-        <input
-            type="text"
-            id="bairro"
-            name="bairro"
-            disabled={somenteLeitura}
-            value={formulario.bairro}
-            onChange={atualizarCampo}
-            required
-        />
-
+            <legend>Endereço</legend>
+            <div className="form-grid">
+                <div className="form-group form-group-wide">
+                    <label htmlFor="rua">Rua</label>
+                    <input
+                        type="text"
+                        id="rua"
+                        name="rua"
+                        value={formulario.rua}
+                        disabled={somenteLeitura}
+                        onChange={atualizarCampo}
+                        required
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="numero">Número</label>
+                    <input
+                        type="text"
+                        id="numero"
+                        name="numero"
+                        disabled={somenteLeitura}
+                        value={formulario.numero}
+                        onChange={atualizarCampo}
+                        required
+                    />
+                </div>
+                <div className="form-group form-group-wide">
+                    <label htmlFor="bairro">Bairro</label>
+                    <input
+                        type="text"
+                        id="bairro"
+                        name="bairro"
+                        disabled={somenteLeitura}
+                        value={formulario.bairro}
+                        onChange={atualizarCampo}
+                        required
+                    />
+                </div>
+            </div>
         </fieldset>
+
         <fieldset>
-        <legend>Informações sobre a igreja e família</legend>
+            <legend>Informações sobre a igreja e família</legend>
+            <div className="form-grid">
+                <div className="form-group">
+                    <label htmlFor="tempo_igreja">
+                        Tempo de igreja (em anos)
+                    </label>
+                    <input
+                        type="number"
+                        id="tempo_igreja"
+                        name="tempo_igreja"
+                        disabled={somenteLeitura}
+                        value={formulario.tempo_igreja}
+                        onChange={atualizarCampo}
+                        min="0"
+                        required
+                    />
+                </div>
 
-        <label htmlFor="tempo_igreja">
-            Tempo de igreja (em anos)
-        </label>
-        <input
-            type="number"
-            id="tempo_igreja"
-            name="tempo_igreja"
-            disabled={somenteLeitura}
-            value={formulario.tempo_igreja}
-            onChange={atualizarCampo}
-            min="0"
-            required
-        />
+                <div className="form-group">
+                    <label htmlFor="participa_celula"> Participa de célula?</label>
+                    <select
+                        id="participa_celula"
+                        name="participa_celula"
+                        disabled={somenteLeitura}
+                        value={formulario.participa_celula}
+                        onChange={atualizarCampo}
+                        required
+                    >
+                        <option value="">Selecione</option>
+                        <option value="1">Sim</option>
+                        <option value="0">Não</option>
+                    </select>
+                </div>
+                <div className="form-group">
+                    <label htmlFor="moradores_residencia">
+                        Quantas pessoas moram na residência?
+                    </label>
+                    <input
+                        type="number"
+                        id="moradores_residencia"
+                        name="moradores_residencia"
+                        disabled={somenteLeitura}
+                        value={formulario.moradores_residencia}
+                        onChange={atualizarCampo}
+                        min="1"
+                        required
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="tem_filhos">
+                    Tem filhos?
+                    </label>
 
-        <label htmlFor="participa_celula">
-            Participa de célula?
-        </label>
-        <select
-            id="participa_celula"
-            name="participa_celula"
-            disabled={somenteLeitura}
-            value={formulario.participa_celula}
-            onChange={atualizarCampo}
-            required
-        >
-            <option value="">Selecione</option>
-            <option value="1">Sim</option>
-            <option value="0">Não</option>
-        </select>
+                    <select
+                    id="tem_filhos"
+                    name="tem_filhos"
+                    disabled={somenteLeitura}
+                    value={formulario.tem_filhos}
+                    onChange={atualizarCampo}
+                    required
+                    >
+                    <option value="">Selecione</option>
+                    <option value="1">Sim</option>
+                    <option value="0">Não</option>
+                    </select>
 
-        <label htmlFor="moradores_residencia">
-            Quantas pessoas moram na residência?
-        </label>
-        <input
-            type="number"
-            id="moradores_residencia"
-            name="moradores_residencia"
-            disabled={somenteLeitura}
-            value={formulario.moradores_residencia}
-            onChange={atualizarCampo}
-            min="1"
-            required
-        />
+                    {formulario.tem_filhos === '1' && (
+                    <>
+                        <label htmlFor="quantidade_filhos">
+                        Quantidade de filhos
+                        </label>
 
-        <label htmlFor="tem_filhos">
-        Tem filhos?
-        </label>
-
-        <select
-        id="tem_filhos"
-        name="tem_filhos"
-        disabled={somenteLeitura}
-        value={formulario.tem_filhos}
-        onChange={atualizarCampo}
-        required
-        >
-        <option value="">Selecione</option>
-        <option value="1">Sim</option>
-        <option value="0">Não</option>
-        </select>
-
-        {formulario.tem_filhos === '1' && (
-        <>
-            <label htmlFor="quantidade_filhos">
-            Quantidade de filhos
-            </label>
-
-            <input
-            type="number"
-            id="quantidade_filhos"
-            min='1'
-            name="quantidade_filhos"
-            disabled={somenteLeitura}
-            value={formulario.quantidade_filhos}
-            onChange={atualizarCampo}
-            required
-            />
-        </>
-        )}
+                        <input
+                        type="number"
+                        id="quantidade_filhos"
+                        min='1'
+                        name="quantidade_filhos"
+                        disabled={somenteLeitura}
+                        value={formulario.quantidade_filhos}
+                        onChange={atualizarCampo}
+                        required
+                        />
+                    </>
+                    )}
+                </div>
+            </div>
         </fieldset>
         {/*}
         <pre>
             {JSON.stringify(formulario, null, 2)}
         </pre>
         */}
+        
+        <div className="form-actions">
         {modo === 'visualizacao' && (
             <>
-                <button type="button" onClick={onEditar}>
-                    Editar
-                </button>
+            <button type="button" onClick={onEditar}>
+                Editar
+            </button>
 
-                <button type="button">
-                    Excluir
-                </button>
-
+            <button type="button">
+                Excluir
+            </button>
             </>
         )}
 
         {modo === 'cadastro' && (
-        <button type="submit">
+            <button type="submit">
             Cadastrar membro
-        </button>
+            </button>
         )}
 
         {modo === 'edicao' && (
-        <button type="submit">
+            <button type="submit">
             Salvar alterações
-        </button>
+            </button>
         )}
+
         <button type="button" onClick={onFechar}>
             Fechar
         </button>
+        </div>
+
     </form>
     )
 }
