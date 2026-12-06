@@ -1,27 +1,66 @@
-# Desenvolvimento.js
+# Praticando JavaScript
 
-<h2>Exercícios e práticas em javascript</h2>
+Repositório dedicado ao aprendizado e à prática de **JavaScript**, reunindo projetos desenvolvidos para aplicar conceitos de programação, lógica, manipulação do DOM, consumo de APIs e desenvolvimento web.
 
->Cada pasta é um exercício. 
+A proposta é evoluir continuamente por meio de projetos práticos, explorando diferentes recursos e tecnologias do ecossistema JavaScript.
 
-1) p5Pong.js contém execução em javascript para criação do jogo Pong. 
+## Projetos
 
-![image](https://user-images.githubusercontent.com/30131172/203208948-92b61abc-c1db-4e9a-929d-8e93b28856a9.png)
+### 1. Censo Conectados
 
-2) freeway.js contém execução em javascript para criação do jogo FreeWay. 
+Aplicação full-stack para cadastro e gerenciamento de membros, desenvolvida com React, Node.js, Express e SQLite.
 
-![image](https://raw.githubusercontent.com/Roger-Kk/Desenvolvimento.js/Desenvolvimento/2-Freeway.js/freeway_img.png)
+**Principais funcionalidades:**
+- Cadastro, consulta, edição e exclusão de membros.
+- API REST com operações CRUD.
+- Persistência de dados com SQLite.
+- Interface desenvolvida em React.
 
-3) mapaBrasil.html contém código html e JS para um mapa do Brasil Clicável. 
+**Tecnologias:** JavaScript, Node.js, Express, React, Vite e SQLite.
 
-![image](https://user-images.githubusercontent.com/30131172/248141681-5275dcf8-6156-4134-a4da-408eff2db528.png)
+[Ver projeto](./Censo%20Conectados)
 
-4) Random Color.js contém código html/Css e JS para uma página que atribui o fundo em cor aleatória ao clicar no botão.
+### 2. Lista de Compras
 
-![Random Colors](https://github.com/Roger-Kk/Desenvolvimento.js/assets/30131172/1675cd10-2723-42cf-a44d-750eddbb34b9)
+Aplicação web para organização de itens de uma lista de compras, utilizando HTML, CSS e JavaScript.
 
-5) Background Marca d' Agua contém código html/Css e JS para uma página que captura um input de texto e insere-o no background da página.
+[Ver projeto](./Lista%20de%20Compras)
 
-![marca_agua](https://github.com/Roger-Kk/Desenvolvimento.js/assets/30131172/cd7527a6-f958-4601-b363-f5c122fcf8a6)
+### 3. Freeway
 
+Recriação do clássico jogo Freeway, utilizando JavaScript para trabalhar lógica de programação, movimentação de elementos e interações.
 
+[Ver projeto](./Freeway)
+
+### 4. Cartão Aluno
+
+Projeto desenvolvido para praticar conceitos de desenvolvimento web, utilizando HTML, CSS e JavaScript.
+
+[Ver projeto](./Cart%C3%A3o%20Aluno)
+
+### 5. Pong
+
+Implementação do clássico jogo Pong utilizando JavaScript, explorando lógica de programação, movimentação e colisões.
+
+[Ver projeto](./Pong)
+
+## Tecnologias
+
+- JavaScript
+- HTML5
+- CSS3
+- React
+- Vite
+- Node.js
+- Express
+- SQLite
+
+## Como executar
+
+Consulte o documento abaixo para encontrar as instruções de execução de cada projeto:
+
+[**Como executar os projetos**](./docs/COMO_EXECUTAR.md)
+
+## Objetivo
+
+Este repositório representa minha jornada de aprendizado e desenvolvimento em JavaScript, reunindo exercícios e projetos práticos que demonstram a evolução dos meus conhecimentos e habilidades.
