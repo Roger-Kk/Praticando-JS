@@ -30,19 +30,19 @@ Aplicação web para organização de itens de uma lista de compras, utilizando 
 
 Recriação do clássico jogo Freeway, utilizando JavaScript para trabalhar lógica de programação, movimentação de elementos e interações.
 
-[Ver projeto](./Freeway)
+[Ver projeto](./Jogo%20Freeway)
 
 ### 4. Cartão Aluno
 
 Projeto desenvolvido para praticar conceitos de desenvolvimento web, utilizando HTML, CSS e JavaScript.
 
-[Ver projeto](./Cart%C3%A3o%20Aluno)
+[Ver projeto](./Cartao%20Aluno)
 
 ### 5. Pong
 
 Implementação do clássico jogo Pong utilizando JavaScript, explorando lógica de programação, movimentação e colisões.
 
-[Ver projeto](./Pong)
+[Ver projeto](./Jogo%20Pong)
 
 ## Tecnologias
 
@@ -59,7 +59,7 @@ Implementação do clássico jogo Pong utilizando JavaScript, explorando lógica
 
 Consulte o documento abaixo para encontrar as instruções de execução de cada projeto:
 
-[**Como executar os projetos**](./docs/COMO_EXECUTAR.md)
+[**Como executar os projetos**](./docs/como_executar.md)
 
 ## Objetivo
 
