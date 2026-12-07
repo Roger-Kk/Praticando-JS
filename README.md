@@ -20,7 +20,6 @@ Aplicação full-stack para cadastro e gerenciamento de membros, desenvolvida co
 <p align="center">
   <img src="./assets/censo_conectados_img.png" width="450" alt="Censo Conectados">
 </p>
-[Ver projeto](./Censo%20Conectados)
 
 ### 2. Lista de Compras
 
@@ -28,15 +27,14 @@ Aplicação web para organização de itens de uma lista de compras, utilizando 
 <p align="center">
   <img src="./assets/lista_compras_img.png" width="450" alt="Lista Compras">
 </p>
-[Ver projeto](./Lista%20de%20Compras)
 
 ### 3. Freeway
+Recriação do clássico jogo Freeway, utilizando JavaScript para trabalhar lógica de programação, movimentação de elementos e interações.
+
 <p align="center">
   <img src="./assets/freeway_img.png" width="450" alt="Freeway">
 </p>
-Recriação do clássico jogo Freeway, utilizando JavaScript para trabalhar lógica de programação, movimentação de elementos e interações.
 
-[Ver projeto](./Jogo%20Freeway)
 
 ### 4. Cartão Aluno
 
@@ -45,8 +43,6 @@ Projeto desenvolvido para praticar conceitos de desenvolvimento web, utilizando 
 <p align="center">
   <img src="./assets/cartao_aluno_img.png" width="450" alt="Cartão Aluno">
 </p>
-=======
-[Ver projeto](./Cartao%20Aluno)
 
 
 ### 5. Pong
@@ -56,20 +52,7 @@ Implementação do clássico jogo Pong utilizando JavaScript, explorando lógica
 <p align="center">
   <img src="./assets/pong_img.png" width="450" alt="Pong">
 </p>
-=======
-[Ver projeto](./Jogo%20Pong)
 
-
-## Tecnologias
-
-- JavaScript
-- HTML5
-- CSS3
-- React
-- Vite
-- Node.js
-- Express
-- SQLite
 
 ## Como executar
 
