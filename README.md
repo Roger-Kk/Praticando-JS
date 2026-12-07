@@ -17,17 +17,23 @@ Aplicação full-stack para cadastro e gerenciamento de membros, desenvolvida co
 - Interface desenvolvida em React.
 
 **Tecnologias:** JavaScript, Node.js, Express, React, Vite e SQLite.
-
+<p align="center">
+  <img src="./assets/censo_conectados_img.png" width="450" alt="Censo Conectados">
+</p>
 [Ver projeto](./Censo%20Conectados)
 
 ### 2. Lista de Compras
 
 Aplicação web para organização de itens de uma lista de compras, utilizando HTML, CSS e JavaScript.
-
+<p align="center">
+  <img src="./assets/lista_compras_img.png" width="450" alt="Censo Conectados">
+</p>
 [Ver projeto](./Lista%20de%20Compras)
 
 ### 3. Freeway
-
+<p align="center">
+  <img src="./assets/freeway_img.png" width="450" alt="Censo Conectados">
+</p>
 Recriação do clássico jogo Freeway, utilizando JavaScript para trabalhar lógica de programação, movimentação de elementos e interações.
 
 [Ver projeto](./Freeway)
@@ -35,13 +41,17 @@ Recriação do clássico jogo Freeway, utilizando JavaScript para trabalhar lóg
 ### 4. Cartão Aluno
 
 Projeto desenvolvido para praticar conceitos de desenvolvimento web, utilizando HTML, CSS e JavaScript.
-
+<p align="center">
+  <img src="./assets/cartao_aluno_img.png" width="450" alt="Censo Conectados">
+</p>
 [Ver projeto](./Cart%C3%A3o%20Aluno)
 
 ### 5. Pong
 
 Implementação do clássico jogo Pong utilizando JavaScript, explorando lógica de programação, movimentação e colisões.
-
+<p align="center">
+  <img src="./assets/pong_img.png" width="450" alt="Censo Conectados">
+</p>
 [Ver projeto](./Pong)
 
 ## Tecnologias
