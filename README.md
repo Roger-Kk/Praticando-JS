@@ -26,33 +26,39 @@ Aplicação full-stack para cadastro e gerenciamento de membros, desenvolvida co
 
 Aplicação web para organização de itens de uma lista de compras, utilizando HTML, CSS e JavaScript.
 <p align="center">
-  <img src="./assets/lista_compras_img.png" width="450" alt="Censo Conectados">
+  <img src="./assets/lista_compras_img.png" width="450" alt="Lista Compras">
 </p>
 [Ver projeto](./Lista%20de%20Compras)
 
 ### 3. Freeway
 <p align="center">
-  <img src="./assets/freeway_img.png" width="450" alt="Censo Conectados">
+  <img src="./assets/freeway_img.png" width="450" alt="Freeway">
 </p>
 Recriação do clássico jogo Freeway, utilizando JavaScript para trabalhar lógica de programação, movimentação de elementos e interações.
 
-[Ver projeto](./Freeway)
+[Ver projeto](./Jogo%20Freeway)
 
 ### 4. Cartão Aluno
 
 Projeto desenvolvido para praticar conceitos de desenvolvimento web, utilizando HTML, CSS e JavaScript.
+<<<<<<< HEAD
 <p align="center">
-  <img src="./assets/cartao_aluno_img.png" width="450" alt="Censo Conectados">
+  <img src="./assets/cartao_aluno_img.png" width="450" alt="Cartão Aluno">
 </p>
-[Ver projeto](./Cart%C3%A3o%20Aluno)
+=======
+[Ver projeto](./Cartao%20Aluno)
+
 
 ### 5. Pong
 
 Implementação do clássico jogo Pong utilizando JavaScript, explorando lógica de programação, movimentação e colisões.
+<<<<<<< HEAD
 <p align="center">
-  <img src="./assets/pong_img.png" width="450" alt="Censo Conectados">
+  <img src="./assets/pong_img.png" width="450" alt="Pong">
 </p>
-[Ver projeto](./Pong)
+=======
+[Ver projeto](./Jogo%20Pong)
+
 
 ## Tecnologias
 
@@ -69,7 +75,7 @@ Implementação do clássico jogo Pong utilizando JavaScript, explorando lógica
 
 Consulte o documento abaixo para encontrar as instruções de execução de cada projeto:
 
-[**Como executar os projetos**](./docs/COMO_EXECUTAR.md)
+[**Como executar os projetos**](./docs/como_executar.md)
 
 ## Objetivo
 
